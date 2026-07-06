@@ -1,0 +1,122 @@
+[
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000001",
+    "position": 1,
+    "filepath": "src/pages/slides/L01_Cover.tsx",
+    "title": "Cover",
+    "description": "RahmaCare — the world's first cryptographically verifiable humanitarian ledger.",
+    "speakerNotes": "Open with stillness. Read the headline slowly. Then point to the URL and say: 'Don't trust this slide — verify it. Right now, on your phone.' Wait. Let someone do it. The room shifts."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000002",
+    "position": 2,
+    "filepath": "src/pages/slides/L02_Problem.tsx",
+    "title": "The Problem",
+    "description": "$200B in humanitarian aid annually, less than 5% with cryptographic provenance.",
+    "speakerNotes": "Anchor on the number. $200B is not abstract — it's the entire global aid economy. Then the gut punch: less than 5% has any cryptographic proof. The other 95% is a PDF. Source: OECD DAC, IATI 2024."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000003",
+    "position": 3,
+    "filepath": "src/pages/slides/L03_Insight.tsx",
+    "title": "The Insight",
+    "description": "Aid doesn't fail from bad intent — it fails because trust can't scale without proof.",
+    "speakerNotes": "This is the thesis slide. Pause after each line. The investors who get this don't need slide 7. The ones who don't will never write the check."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000004",
+    "position": 4,
+    "filepath": "src/pages/slides/L04_TheMoment.tsx",
+    "title": "The Moment",
+    "description": "Live signed feed — verifiable in any browser, in three seconds.",
+    "speakerNotes": "Show the feed mock. Mention: this is real, running right now at /ledger. Sequence numbers, signatures, hash chain. No login. No SDK. Just open the URL."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000005",
+    "position": 5,
+    "filepath": "src/pages/slides/L05_HowItWorks.tsx",
+    "title": "How it works",
+    "description": "Three steps: sign, chain, anchor. Standard primitives composed correctly.",
+    "speakerNotes": "Sign with Ed25519, hash-chain with SHA-256, anchor daily with Merkle. The bottom line is the literal canonical hash formula — readable by any cryptographer in the room."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000006",
+    "position": 6,
+    "filepath": "src/pages/slides/L06_LiveDemo.tsx",
+    "title": "Verify, don't trust",
+    "description": "QR code + endpoints — the room can verify in real time.",
+    "speakerNotes": "Hold this slide for 60 seconds. Tell the audience: 'Take out your phones. Scan. Click any event. Click verify. The math runs in your browser.' This is the slide that closes the round."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000007",
+    "position": 7,
+    "filepath": "src/pages/slides/L07_Comparison.tsx",
+    "title": "Why this is a first",
+    "description": "Comparison table vs UN OCHA, GiveDirectly, Charity Navigator.",
+    "speakerNotes": "We are not 'better than' the incumbents. We are in a different category. They publish reports; we publish proofs. Note: comparison is on cryptographic transparency only — UN OCHA does many things we don't."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000008",
+    "position": 8,
+    "filepath": "src/pages/slides/L08_Architecture.tsx",
+    "title": "Architecture",
+    "description": "Six layers, all boring tech, all battle-tested. No blockchain.",
+    "speakerNotes": "Lead with 'no blockchain.' Investors expect it. We chose not to. The primitives are older than crypto and more trusted. On-chain anchoring comes later as an optional notarization layer (see roadmap)."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000009",
+    "position": 9,
+    "filepath": "src/pages/slides/L09_Velocity.tsx",
+    "title": "Built in hours",
+    "description": "Phase-by-phase timeline of building the ledger in one session.",
+    "speakerNotes": "Proof of execution velocity. We didn't ship a deck about a ledger — we shipped the ledger, then the deck. Total: 2h 20m, end-to-end, in one continuous session."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000010",
+    "position": 10,
+    "filepath": "src/pages/slides/L10_Roadmap.tsx",
+    "title": "Roadmap",
+    "description": "Now (done), 30 days (org signup, federations, crisis mode), 90 days (on-chain, trust score, PWA).",
+    "speakerNotes": "We shipped the hardest layer first — public verifiable ledger. Everything on the roadmap compounds on top of it. None of the next items requires us to re-architect."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000011",
+    "position": 11,
+    "filepath": "src/pages/slides/L11_BusinessModel.tsx",
+    "title": "Business Model",
+    "description": "Six-tier subscription — membership in the trust network, not feature unlocking.",
+    "speakerNotes": "Critical framing: the subscription is not paywalling features. Verification is free for all. The subscription buys you membership in the cluster — visibility, federations, donor-side trust signals."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000012",
+    "position": 12,
+    "filepath": "src/pages/slides/L12_Market.tsx",
+    "title": "The Market",
+    "description": "TAM $200B · SAM $40B · SOM $400M (5-year obtainable).",
+    "speakerNotes": "Conservative SOM. We're not selling shovels in a gold rush — we're selling the coordinate system the gold rush will need. Compare to Stripe in 2010 vs payments TAM."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000013",
+    "position": 13,
+    "filepath": "src/pages/slides/L13_WhyNow.tsx",
+    "title": "Why Now",
+    "description": "Gaza exposure + donor fatigue + WebCrypto + battle-tested primitives.",
+    "speakerNotes": "Four converging vectors. Any one of them justifies the bet. All four together is rare. The infrastructure was waiting; nobody composed it."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000014",
+    "position": 14,
+    "filepath": "src/pages/slides/L14_Ask.tsx",
+    "title": "The Ask",
+    "description": "$3M seed, 18-month runway, allocation across eng/field/compliance/partnerships.",
+    "speakerNotes": "$3M is the floor for an 18-month runway. Largest line is engineering — three senior engineers for the duration. Compliance line is non-negotiable for UN/ICRC integration. Milestones are aggressive but instrumented against the live ledger."
+  },
+  {
+    "id": "9b2c3d10-1d3b-4e44-9a01-1a0001000015",
+    "position": 15,
+    "filepath": "src/pages/slides/L15_Closing.tsx",
+    "title": "Closing",
+    "description": "Verifiable. Forever. Join us.",
+    "speakerNotes": "Read the line slowly. Then silence. Don't speak for ten seconds. The room either gets it or doesn't. Don't sell after this slide."
+  }
+]

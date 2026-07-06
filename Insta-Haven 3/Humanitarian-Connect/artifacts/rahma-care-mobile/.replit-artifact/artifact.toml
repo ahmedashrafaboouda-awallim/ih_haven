@@ -1,0 +1,31 @@
+kind = "mobile"
+previewPath = "/rahma-care-mobile/"
+title = "RahmaCare Mobile"
+version = "1.0.0"
+id = "artifacts/rahma-care-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/rahma-care-mobile/" ]
+localPort = 22294
+
+[services.development]
+run = "pnpm --filter @workspace/rahma-care-mobile run dev"
+
+[services.production]
+publicDir = "artifacts/rahma-care-mobile/dist-prod"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22294"
+BASE_PATH = "/rahma-care-mobile/"

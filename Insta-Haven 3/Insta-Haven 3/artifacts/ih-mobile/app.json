@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "آيلاند هيفن",
+    "slug": "ih-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ihhaven",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#D8344F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.islandhaven.app",
+      "associatedDomains": ["applinks:island-haven.replit.app"],
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": ["ar", "en"],
+        "NSCameraUsageDescription": "نحتاج الكاميرا لرفع صور أعمالك وملفك الشخصي.",
+        "NSPhotoLibraryUsageDescription": "نحتاج الوصول للصور لرفعها في معرض أعمالك."
+      }
+    },
+    "android": {
+      "package": "com.islandhaven.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#D8344F"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": ["CAMERA", "READ_MEDIA_IMAGES", "POST_NOTIFICATIONS"],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "island-haven.replit.app",
+              "pathPrefix": "/reset-password"
+            },
+            {
+              "scheme": "https",
+              "host": "island-haven.replit.app",
+              "pathPrefix": "/book"
+            },
+            {
+              "scheme": "https",
+              "host": "island-haven.replit.app"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://island-haven.replit.app"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#D8344F"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    }
+  }
+}

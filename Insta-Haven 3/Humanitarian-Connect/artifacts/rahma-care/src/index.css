@@ -1,0 +1,1691 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-gold: hsl(var(--gold));
+  --color-gold-foreground: hsl(var(--gold-foreground));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* === LIGHT THEME — Warm humanitarian neutral === */
+  --background: 38 30% 97%;
+  --foreground: 195 35% 9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 195 35% 9%;
+  --card-border: 38 18% 88%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 195 35% 9%;
+  --popover-border: 38 18% 88%;
+
+  /* Deep humanitarian teal */
+  --primary: 178 70% 22%;
+  --primary-foreground: 38 30% 97%;
+
+  --secondary: 38 22% 92%;
+  --secondary-foreground: 195 35% 15%;
+
+  --muted: 38 18% 94%;
+  --muted-foreground: 195 12% 42%;
+
+  --accent: 36 28% 88%;
+  --accent-foreground: 195 35% 12%;
+
+  /* Muted gold accent */
+  --gold: 38 55% 48%;
+  --gold-foreground: 195 35% 9%;
+
+  --destructive: 4 65% 48%;
+  --destructive-foreground: 38 30% 97%;
+
+  --border: 38 18% 88%;
+  --input: 38 18% 88%;
+  --ring: 178 70% 22%;
+
+  --chart-1: 178 70% 22%;
+  --chart-2: 38 55% 48%;
+  --chart-3: 4 65% 48%;
+  --chart-4: 145 50% 32%;
+  --chart-5: 215 50% 40%;
+
+  --sidebar: 38 25% 95%;
+  --sidebar-foreground: 195 35% 9%;
+  --sidebar-border: 38 18% 88%;
+  --sidebar-primary: 178 70% 22%;
+  --sidebar-primary-foreground: 38 30% 97%;
+  --sidebar-accent: 36 28% 88%;
+  --sidebar-accent-foreground: 195 35% 12%;
+  --sidebar-ring: 178 70% 22%;
+
+  --app-font-sans: "Inter Tight", "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --app-font-display: "Fraunces", "Cairo", "IBM Plex Sans Arabic", Georgia, serif;
+  /* Editorial/ceremonial serif tier — used (via .font-editorial) for the most
+     solemn moments (memorial / manifesto / hero). Latin = Cormorant Garamond;
+     the [dir=rtl] override below swaps to a true Arabic display naskh so the
+     dual-script brand carries EQUAL gravity (Latin serif ↔ Arabic naskh), not a
+     serif-vs-sans mismatch. Both families are loaded in index.html. */
+  --app-font-display-serif: "Cormorant Garamond", "Noto Naskh Arabic", Georgia, serif;
+  --app-font-mono: "JetBrains Mono", Menlo, monospace;
+  --radius: 0.75rem;
+
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Glow / mesh tokens */
+  --grid-line: rgba(10, 79, 74, 0.06);
+  --noise-opacity: 0.025;
+
+  /* Cinematic "lit canvas" tokens — the deep navy/teal/gold the Home hero already
+     proves, promoted to first-class tokens so every hero / CTA band / ceremonial
+     surface shares ONE dark color language. (hsl triplets, used as hsl(var(--x)).) */
+  --canvas-deep: 196 46% 8%;
+  --teal-bright: 174 64% 46%;
+  --gold-bright: 44 96% 64%;
+
+  /* Standard Icon Sizing Tokens */
+  --icon-hero: 1.75rem;
+  --icon-card: 1.25rem;
+  --icon-section: 1.25rem;
+  --icon-btn: 1rem;
+  --icon-btn-sm: 0.875rem;
+  --icon-inline: 0.875rem;
+  --icon-stat: 1.25rem;
+  --icon-empty: 2.5rem;
+}
+
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.08);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+  --opaque-button-border-intensity: 8;
+  --elevate-1: rgba(255, 255, 255, 0.03);
+  --elevate-2: rgba(255, 255, 255, 0.06);
+
+  /* === DARK THEME — Cinematic humanitarian === */
+  --background: 195 35% 6%;
+  --foreground: 38 25% 94%;
+
+  --card: 195 30% 9%;
+  --card-foreground: 38 25% 94%;
+  --card-border: 195 20% 16%;
+
+  --popover: 195 30% 9%;
+  --popover-foreground: 38 25% 94%;
+  --popover-border: 195 20% 16%;
+
+  /* Brighter teal for dark — raised to L62% so teal text/links clear WCAG AA
+     (~4.6:1) on the dark navy background; the old 48% was ~3.2:1 (fail). */
+  --primary: 174 62% 62%;
+  --primary-foreground: 195 35% 6%;
+
+  --secondary: 195 22% 14%;
+  --secondary-foreground: 38 25% 94%;
+
+  --muted: 195 22% 12%;
+  --muted-foreground: 195 10% 62%;
+
+  --accent: 195 22% 16%;
+  --accent-foreground: 38 25% 94%;
+
+  --gold: 38 65% 62%;
+  --gold-foreground: 195 35% 6%;
+
+  --destructive: 4 70% 58%;
+  --destructive-foreground: 195 35% 6%;
+
+  --border: 195 20% 16%;
+  --input: 195 20% 16%;
+  --ring: 174 62% 62%;
+
+  --chart-1: 174 60% 48%;
+  --chart-2: 38 65% 62%;
+  --chart-3: 4 70% 58%;
+  --chart-4: 145 50% 50%;
+  --chart-5: 215 60% 60%;
+
+  --sidebar: 195 32% 8%;
+  --sidebar-foreground: 38 25% 94%;
+  --sidebar-border: 195 20% 16%;
+  --sidebar-primary: 174 60% 48%;
+  --sidebar-primary-foreground: 195 35% 6%;
+  --sidebar-accent: 195 22% 14%;
+  --sidebar-accent-foreground: 38 25% 94%;
+  --sidebar-ring: 174 60% 48%;
+
+  --grid-line: rgba(63, 184, 176, 0.07);
+  --noise-opacity: 0.04;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Defense-in-depth against horizontal scroll on any route (esp. RTL
+       sub-pixel / full-bleed). `clip` (not `hidden`) does NOT create a scroll
+       container, so the sticky navbar keeps working. The real fixes still live
+       at each source; this only guards the long tail we can't screenshot. */
+    overflow-x: clip;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+
+  [dir="rtl"] {
+    font-family: "Cairo", "IBM Plex Sans Arabic", "Inter Tight", system-ui, sans-serif;
+    font-feature-settings: "calt", "liga";
+  }
+  [dir="rtl"] input,
+  [dir="rtl"] select,
+  [dir="rtl"] textarea {
+    direction: rtl;
+    text-align: right;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--app-font-display);
+    letter-spacing: -0.022em;
+    font-feature-settings: "ss01";
+    /* Engage Fraunces' variable optical-size axis (opsz 9..144 is already loaded
+       in index.html). 'auto' lets large headings adopt Fraunces' true high-contrast
+       editorial cut for free — no new bytes, progressive (ignored by static fonts). */
+    font-optical-sizing: auto;
+  }
+}
+
+@layer utilities {
+  .rtl-flip {
+    transform: scaleX(-1);
+  }
+  [dir="rtl"] .rtl-flip-auto {
+    transform: scaleX(-1);
+  }
+
+  /* Premium type utilities */
+  .font-display {
+    font-family: var(--app-font-display);
+    letter-spacing: -0.022em;
+    font-optical-sizing: auto;
+  }
+  /* Editorial/ceremonial serif voice (Latin serif ↔ Arabic naskh at parity).
+     Opt-in: reserve for the most solemn moments (memorial / manifesto / hero). */
+  .font-editorial {
+    font-family: var(--app-font-display-serif);
+    font-optical-sizing: auto;
+    letter-spacing: 0;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .tracking-tightest {
+    letter-spacing: -0.04em;
+  }
+
+  /* === Monumental display scale (the "grandeur" tier) ===
+     A tokenized, fluid clamp() ramp so the platform can speak at the scale of its
+     mission instead of capping at ~text-7xl. display-1 is hero/front-door; -2 is
+     closing/section-climax; -3 is large sub-headers. opsz 144 pushes Fraunces to
+     its highest-contrast editorial cut at these sizes. Fully responsive + RTL-safe
+     (the RTL root +6% bump scales these too, since they are vw/rem based). */
+  .text-display-1 {
+    font-family: var(--app-font-display);
+    /* Re-tuned: smaller max + gentler vw so it doesn't balloon on mobile or
+       strain the container on desktop (was 2.75/8vw/7rem). */
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144;
+  }
+  .text-display-2 {
+    font-family: var(--app-font-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 112;
+  }
+  .text-display-3 {
+    font-family: var(--app-font-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 96;
+  }
+  /* A colossal tabular figure for the single "magnitude" number (martyrs count,
+     people reached) — the Martyrs.tsx reverent treatment, made reusable. */
+  .text-magnitude {
+    font-family: var(--app-font-display);
+    font-size: clamp(3.5rem, 11vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-weight: 300;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Eyebrow label — a 3-tier system (default / wide section-head / mono archival)
+     so the recurring label "voice" is coherent across the platform. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+  .eyebrow-wide {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground;
+  }
+  .eyebrow-mono {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-muted-foreground;
+  }
+
+  /* Subtle background grid (origin: dotted humanitarian motif) */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 30%, transparent 80%);
+  }
+
+  /* Inset card surface (premium glass) */
+  .surface-card {
+    @apply bg-card border border-card-border rounded-2xl;
+    box-shadow:
+      0 1px 0 hsl(var(--card-border)),
+      0 24px 48px -24px rgba(10, 79, 74, 0.12);
+  }
+  .dark .surface-card {
+    box-shadow:
+      0 1px 0 hsl(var(--card-border)),
+      0 24px 48px -16px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 {
+    transition-delay: 80ms;
+  }
+  .reveal-delay-2 {
+    transition-delay: 160ms;
+  }
+  .reveal-delay-3 {
+    transition-delay: 240ms;
+  }
+  .reveal-delay-4 {
+    transition-delay: 320ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Soft animated halo */
+  @keyframes haloPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+  .halo {
+    animation: haloPulse 6s ease-in-out infinite;
+  }
+
+  /* Marquee row */
+  @keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    animation: scrollLeft 40s linear infinite;
+  }
+  [dir="rtl"] .marquee-track {
+    animation-direction: reverse;
+  }
+
+  /* Testimonials marquee — horizontal auto-scroll */
+  @keyframes marqueeLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marqueeRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  .animate-marquee-left {
+    animation: marqueeLeft var(--marquee-duration, 55s) linear infinite;
+    animation-play-state: var(--play-state, running);
+  }
+  .animate-marquee-right {
+    animation: marqueeRight var(--marquee-duration, 65s) linear infinite;
+    animation-play-state: var(--play-state, running);
+  }
+  [dir="rtl"] .animate-marquee-left {
+    animation-name: marqueeRight;
+  }
+  [dir="rtl"] .animate-marquee-right {
+    animation-name: marqueeLeft;
+  }
+
+  /* Live ticker fade-up on event swap */
+  @keyframes tickerFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ticker-fade {
+    animation: tickerFade 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* === Polish utilities (motion + feedback) === */
+
+  /* Soft fade-up entrance for non-IO contexts (lists, cards on mount) */
+  @keyframes rcFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rc-fade-up {
+    animation: rcFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rc-stagger-1 { animation-delay: 40ms; }
+  .rc-stagger-2 { animation-delay: 80ms; }
+  .rc-stagger-3 { animation-delay: 120ms; }
+  .rc-stagger-4 { animation-delay: 160ms; }
+  .rc-stagger-5 { animation-delay: 200ms; }
+  .rc-stagger-6 { animation-delay: 240ms; }
+  .rc-stagger-7 { animation-delay: 280ms; }
+  .rc-stagger-8 { animation-delay: 320ms; }
+
+  /* Shimmer for skeleton blocks (more alive than a flat pulse) */
+  @keyframes rcShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .rc-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--muted) / 0) 0%,
+      hsl(var(--primary) / 0.08) 50%,
+      hsl(var(--muted) / 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: rcShimmer 1.6s ease-in-out infinite;
+  }
+
+  /* Lift on hover — used on cards, stat tiles, list rows */
+  .rc-lift {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+    will-change: transform;
+  }
+  .rc-lift:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 hsl(var(--card-border)),
+      0 12px 28px -16px hsl(var(--primary) / 0.18);
+  }
+  .rc-lift:active {
+    transform: translateY(-1px);
+    transition-duration: 80ms;
+  }
+
+  /* Stat-card subtle entrance + critical pulse */
+  @keyframes rcPulseDot {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0.45); }
+    50% { box-shadow: 0 0 0 6px hsl(var(--destructive) / 0); }
+  }
+  .rc-pulse-dot {
+    animation: rcPulseDot 2.4s ease-in-out infinite;
+  }
+
+  /* Scroll progress bar (driven by --rc-scroll var on <html>) */
+  .rc-scroll-progress {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    top: 0;
+    height: 2px;
+    width: var(--rc-scroll, 0%);
+    background: linear-gradient(
+      90deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--gold)) 100%
+    );
+    z-index: 60;
+    transition: width 60ms linear;
+    pointer-events: none;
+  }
+
+  /* Three-dot loader for buttons / inline pending states */
+  @keyframes rcDotBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-3px); opacity: 1; }
+  }
+  .rc-dots {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .rc-dots > span {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: rcDotBounce 900ms ease-in-out infinite both;
+  }
+  .rc-dots > span:nth-child(2) { animation-delay: 120ms; }
+  .rc-dots > span:nth-child(3) { animation-delay: 240ms; }
+
+  /* Animated bar fill (priority breakdown etc.) */
+  @keyframes rcBarGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .rc-bar-grow {
+    transform-origin: left;
+    animation: rcBarGrow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [dir="rtl"] .rc-bar-grow { transform-origin: right; }
+
+  /* Stronger focus ring for keyboard users (consistent across forms) */
+  :where(button, a, [role="button"]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Reduced-motion override for the new utilities */
+  @media (prefers-reduced-motion: reduce) {
+    .rc-fade-up,
+    .rc-shimmer,
+    .rc-pulse-dot,
+    .rc-bar-grow,
+    .rc-dots > span,
+    .animate-marquee-left,
+    .animate-marquee-right {
+      animation: none !important;
+    }
+    .rc-lift { transition: none !important; }
+    .rc-scroll-progress { transition: none !important; }
+  }
+  html.a11y-reduced-motion .rc-fade-up,
+  html.a11y-reduced-motion .rc-shimmer,
+  html.a11y-reduced-motion .rc-pulse-dot,
+  html.a11y-reduced-motion .rc-bar-grow,
+  html.a11y-reduced-motion .rc-dots > span {
+    animation: none !important;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  /* === Skip to content (keyboard + screen reader friendly) === */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 0.75rem;
+    transform: translateY(-150%);
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: 0 8px 24px -8px rgba(0,0,0,0.25);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* --- Global Design Alignment Utilities --- */
+
+  /* Page Hero standard classes */
+  .page-hero {
+    @apply flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8;
+  }
+  .page-hero-content {
+    @apply flex items-start gap-4;
+  }
+  .page-hero-icon-container {
+    @apply h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0;
+  }
+  .page-hero-icon {
+    @apply h-7 w-7;
+  }
+  .page-hero-title {
+    /* App/dashboard page-title tier — kept compact (functional pages), but
+       weight pulled from extrabold→semibold to sit in the refined serif scale
+       with .text-display-* (which are weight 600), not the old heavy cut. */
+    @apply text-2xl md:text-3xl font-semibold tracking-tight text-foreground font-display;
+  }
+  .page-hero-subtitle {
+    @apply text-muted-foreground text-sm mt-1 max-w-2xl;
+  }
+
+  /* Stat Card standard classes */
+  .stat-card-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4 mb-8;
+  }
+  .stat-card {
+    @apply border border-card-border bg-card shadow-sm rounded-2xl;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+    will-change: transform;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 hsl(var(--card-border)),
+      0 12px 28px -16px hsl(var(--primary) / 0.18);
+  }
+  .stat-card:active {
+    transform: translateY(-1px);
+    transition-duration: 80ms;
+  }
+  .stat-card-content {
+    @apply p-5 flex items-center gap-4;
+  }
+  .stat-card-icon-container {
+    @apply h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0;
+  }
+  .stat-card-icon {
+    @apply h-5 w-5;
+  }
+  .stat-card-label {
+    @apply text-[10px] uppercase tracking-wider text-muted-foreground font-bold block;
+  }
+  .stat-card-value {
+    @apply text-2xl font-black font-mono text-foreground mt-0.5 block;
+  }
+
+  /* Loading State standard classes */
+  .rc-spinner-container {
+    @apply flex flex-col items-center justify-center py-20 gap-3;
+  }
+  .rc-spinner {
+    @apply h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin;
+  }
+  .rc-spinner-text {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Empty State standard classes */
+  .rc-empty-container {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+  }
+  .rc-empty-icon-container {
+    @apply h-16 w-16 rounded-2xl bg-muted flex items-center justify-center mb-4;
+  }
+  .rc-empty-icon {
+    @apply h-8 w-8 text-muted-foreground/50;
+  }
+  .rc-empty-title {
+    @apply font-semibold text-foreground mb-1;
+  }
+  .rc-empty-description {
+    @apply text-muted-foreground text-sm max-w-xs;
+  }
+
+  /* Crisis banner premium glass */
+  .crisis-banner-glass-rose {
+    background: hsl(var(--destructive) / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .crisis-banner-glass-amber {
+    background: hsl(var(--gold) / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* === Accessibility preferences (set on <html> by AccessibilityCenter) === */
+/* Text scaling — uses root font-size so all rem-based UI scales. */
+html.a11y-text-large { font-size: 18px; }
+html.a11y-text-xlarge { font-size: 21px; }
+
+/* Easy reading — looser leading, wider tracking, friendly font stack, bounded line length. */
+html.a11y-easy-reading,
+html.a11y-easy-reading body {
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  --app-font-sans: "IBM Plex Sans Arabic", "Cairo", "Inter Tight", system-ui, sans-serif;
+}
+html.a11y-easy-reading[dir="rtl"],
+html.a11y-easy-reading[dir="rtl"] body {
+  --app-font-sans: "Cairo", "IBM Plex Sans Arabic", Georgia, serif;
+}
+html.a11y-easy-reading p,
+html.a11y-easy-reading li {
+  font-size: 1.0625em;
+  max-width: 65ch;
+}
+html.a11y-easy-reading .prose,
+html.a11y-easy-reading article,
+html.a11y-easy-reading main p {
+  max-width: 65ch;
+}
+
+/* Reduced motion — kill animations and parallax site-wide. */
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-reduced-motion {
+  scroll-behavior: auto !important;
+}
+html.a11y-reduced-motion .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* High contrast — WCAG AAA-style tokens (>=7:1 text contrast), bold borders. */
+html.a11y-high-contrast {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 5%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 5%;
+  --card-border: 0 0% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 5%;
+  --popover-border: 0 0% 12%;
+  --primary: 178 100% 16%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 0 0% 5%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 18%;
+  --accent: 0 0% 92%;
+  --accent-foreground: 0 0% 5%;
+  --destructive: 0 90% 30%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 178 100% 16%;
+}
+html.a11y-high-contrast.dark {
+  --background: 0 0% 4%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 0 0% 88%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 0 0% 88%;
+  --primary: 174 90% 75%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 90%;
+  --accent: 0 0% 14%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 95% 75%;
+  --destructive-foreground: 0 0% 4%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 174 90% 75%;
+}
+html.a11y-high-contrast :where(input, select, textarea, button, [role="button"], a.button, .btn) {
+  border-width: 2px !important;
+}
+html.a11y-high-contrast :where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* === Global keyboard focus ring (a11y baseline) === */
+:where(button, a, [role="button"], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect OS-level reduced motion for any imperative motion libs (Framer Motion etc.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Premium Arabic typography boost (Cairo renders better at higher weights) === */
+/*
+ * RTL Arabic type parity (~+6%). Cairo renders optically smaller than Latin at
+ * the same px, so we nudge the ROOT font-size up to ~17px (16 * 1.0625) ONLY for
+ * RTL. Because Tailwind's text-* utilities (text-3xl/4xl/6xl, etc.) are sized in
+ * `rem` against the root, this grows every heading AND body size uniformly without
+ * overriding any per-element utility (we deliberately do NOT put font-size on
+ * `[dir="rtl"] h1`, which — specificity 0,1,1 — would clobber `.text-4xl`).
+ * `:not(.a11y-text-large):not(.a11y-text-xlarge)` yields to the explicit a11y
+ * px-scaling at ~L681 so the two never fight; both are root px bumps. Reversible:
+ * delete this single rule to restore exact Latin parity.
+ */
+html[dir="rtl"]:not(.a11y-text-large):not(.a11y-text-xlarge) {
+  font-size: 17px;
+}
+/* Professional Arabic display: IBM Plex Sans Arabic 600 — clean and modern, NOT
+   the heavy Cairo-800 (which read generic). Arabic is a connected script, so
+   letter-spacing is 0 (negative tracking breaks joining) and line-height is
+   loosened so ascenders/diacritics never collide. */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+[dir="rtl"] .font-display {
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Floating affordances (voice FAB, PWA prompt) must never sit over an open menu
+   or modal. They carry .rc-floating; we hide them whenever the mobile menu is
+   open (body.rc-menu-open, set by the Navbar) or any Radix overlay locks scroll
+   (body[data-scroll-locked]). Transition-only; reduced-motion safe. */
+.rc-floating {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+body.rc-menu-open .rc-floating,
+body[data-scroll-locked] .rc-floating {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(8px);
+}
+/* The editorial serif tier in Arabic = a true display naskh (equal gravity to
+   the Latin Cormorant), not the everyday Cairo sans. */
+[dir="rtl"] .font-editorial {
+  font-family: "Noto Naskh Arabic", "Amiri", "Cairo", serif;
+  font-weight: 600;
+}
+
+/* === Signature scroll-coupled hero atmosphere ===
+   A single decorative glow layer drifts up a few % as the hero scrolls out
+   (driven by --rc-hero-scroll, written by a rAF-throttled listener in Home Hero).
+   Double-gated for reduced motion; transform-only (compositor-friendly). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow-parallax {
+    transform: translate3d(0, calc(var(--rc-hero-scroll, 0) * -8%), 0);
+    will-change: transform;
+  }
+}
+html.a11y-reduced-motion .hero-glow-parallax {
+  transform: none;
+}
+
+/* ===========================================================================
+   "Verified Sanctuary" hero — cinematic WOW layer (bold + motion + premium).
+   All double-gated for reduced motion. Transform/opacity only (compositor).
+   =========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Slow Ken-Burns drift — the frame breathes, alive but never busy. */
+  .hero-kenburns {
+    animation: rcKenburns 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  /* Dramatic line reveal — the headline rises from behind a mask on load. */
+  .hero-clip-reveal {
+    animation: rcClipReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes rcKenburns {
+  from { transform: scale(1.03) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(0, -2.5%, 0); }
+}
+@keyframes rcClipReveal {
+  from { clip-path: inset(0 0 105% 0); transform: translateY(0.35em); }
+  to   { clip-path: inset(0 0 -0.18em 0); transform: translateY(0); }
+}
+html.a11y-reduced-motion .hero-kenburns,
+html.a11y-reduced-motion .hero-clip-reveal {
+  animation: none;
+  transform: none;
+  clip-path: none;
+}
+/* Filmic grain — premium cinematic depth, near-subliminal. */
+.hero-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Live verification pulse — the registry is alive (reverent, not a counter). */
+.hero-live-dot {
+  position: relative;
+  display: inline-flex;
+  height: 0.5rem;
+  width: 0.5rem;
+  flex: none;
+}
+.hero-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: hsl(44 96% 64%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-live-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: hsl(44 96% 64%);
+    animation: rcLivePing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* === Glassmorphism surface utility === */
+.glass-panel {
+  background: hsl(var(--card) / 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid hsl(var(--card-border) / 0.8);
+  box-shadow:
+    0 1px 0 hsl(var(--card-border) / 0.6),
+    0 8px 32px -8px hsl(var(--primary) / 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* === Elevation scale (consistent, restrained depth — Refined) === */
+.elevation-1 { box-shadow: 0 1px 2px hsl(195 35% 9% / 0.05), 0 1px 0 hsl(var(--card-border) / 0.5); }
+.elevation-2 { box-shadow: 0 4px 12px -4px hsl(195 35% 9% / 0.08), 0 1px 0 hsl(var(--card-border) / 0.5); }
+.elevation-3 { box-shadow: 0 12px 28px -12px hsl(195 35% 9% / 0.12), 0 1px 0 hsl(var(--card-border) / 0.5); }
+.elevation-4 { box-shadow: 0 24px 48px -18px hsl(195 35% 9% / 0.18), 0 1px 0 hsl(var(--card-border) / 0.5); }
+.dark .elevation-2 { box-shadow: 0 4px 12px -4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04); }
+.dark .elevation-3 { box-shadow: 0 12px 28px -12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05); }
+.dark .elevation-4 { box-shadow: 0 24px 48px -18px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06); }
+/* elevation-5: the MONUMENTAL tier — deeper, wider, teal-tinted — so hero data
+   sheets / closing CTAs physically float above the page. */
+.elevation-5 { box-shadow: 0 40px 80px -32px hsl(var(--canvas-deep) / 0.28), 0 8px 24px -12px hsl(var(--primary) / 0.14), 0 1px 0 hsl(var(--card-border) / 0.5); }
+.dark .elevation-5 { box-shadow: 0 40px 80px -28px rgba(0,0,0,0.7), 0 0 0 1px hsl(var(--teal-bright) / 0.06), inset 0 1px 0 rgba(255,255,255,0.06); }
+
+/* === Lit-canvas primitive: one reusable deep, ambient-lit dark surface ===
+   The cinematic navy the hero proves, as a drop-in backdrop for any hero / CTA
+   band / ceremonial moment. Children should be light-on-dark. */
+.canvas-deep {
+  position: relative;
+  background: hsl(var(--canvas-deep));
+  color: hsl(38 30% 97%);
+  isolation: isolate;
+}
+.canvas-deep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, hsl(var(--teal-bright) / 0.16), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 85% 12%, hsl(var(--gold-bright) / 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+/* === Section-rhythm bands ===
+   Named utilities for crisp alternating section backgrounds (the "professional
+   polish" rhythm). Contract per page: plain → .band-soft → .band-primary →
+   .canvas-deep. .band-soft is a subtle step; .band-primary is a light-on-dark
+   teal feature band (stays identical in light+dark, like the impact strip);
+   .canvas-deep (above) is the deep-dark crescendo. */
+.band-soft {
+  background: hsl(var(--muted) / 0.4);
+}
+.band-primary {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, hsl(var(--canvas-deep)) 0%, hsl(178 62% 13%) 50%, hsl(var(--canvas-deep)) 100%);
+  color: hsl(38 30% 97%);
+}
+.band-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, hsl(var(--primary) / 0.30), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 88% 100%, hsl(var(--gold-bright) / 0.10), transparent 60%);
+  pointer-events: none;
+}
+
+/* === Ambient glow: a soft, low-opacity radial behind major sections ===
+   Generalizes the one-off glow that lived inline in GlobalMetricsSection. Place an
+   aria-hidden <div class="ambient-glow"> (or apply to a decorative layer). */
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, hsl(var(--primary) / 0.06), transparent 70%);
+}
+.dark .ambient-glow {
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, hsl(var(--teal-bright) / 0.10), transparent 70%);
+}
+.ambient-glow-gold {
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, hsl(var(--gold) / 0.07), transparent 70%);
+}
+
+/* === Glass tiers (consistent frosted surfaces) === */
+.glass-subtle {
+  background: hsl(var(--card) / 0.45);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border: 1px solid hsl(var(--card-border) / 0.5);
+}
+.glass-strong {
+  background: hsl(var(--card) / 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid hsl(var(--card-border) / 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* === Text gradient (humanitarian teal) === */
+.text-gradient-primary {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--chart-4)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === Neon glow for critical priority elements === */
+.glow-rose {
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.3), 0 0 12px rgba(244, 63, 94, 0.15);
+}
+.glow-amber {
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3), 0 0 12px rgba(245, 158, 11, 0.15);
+}
+.glow-primary {
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 0 16px hsl(var(--primary) / 0.12);
+}
+/* Ceremonial gold light — reserved for verified/sacred truth (ledger seals,
+   the martyrs counter, donation-impact marks) so gold becomes the platform's
+   recurring "moment of light". */
+.glow-gold {
+  box-shadow: 0 0 0 1px hsl(var(--gold) / 0.35), 0 0 20px hsl(var(--gold) / 0.18);
+}
+
+/* === Card border glow on hover (premium lift effect variant) === */
+.card-hover-glow {
+  transition:
+    box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms ease;
+}
+.card-hover-glow:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow:
+    0 0 0 1px hsl(var(--primary) / 0.15),
+    0 16px 40px -16px hsl(var(--primary) / 0.18);
+}
+
+/* === Premium table header sticky === */
+.data-table-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: hsl(var(--muted) / 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* === View Transitions API — smooth cross-page fade === */
+@keyframes rcFadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rc-fade-down {
+  animation: rcFadeDown 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 200ms ease-in both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 300ms ease-out both fade-in;
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* === Scroll-reveal using Intersection Observer (applied in JS) === */
+/* Elements with data-reveal attribute animate in when visible */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal][data-delay="1"] { transition-delay: 100ms; }
+[data-reveal][data-delay="2"] { transition-delay: 200ms; }
+[data-reveal][data-delay="3"] { transition-delay: 300ms; }
+[data-reveal][data-delay="4"] { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* === Premium kbd (keyboard key) visual style === */
+kbd {
+  font-family: var(--app-font-mono);
+  font-size: 0.75em;
+  line-height: 1;
+  padding: 0.2em 0.45em;
+  border-radius: 4px;
+  border: 1px solid hsl(var(--border));
+  border-bottom-width: 2px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  box-shadow: 0 1px 0 hsl(var(--border));
+}
+.dark kbd {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--card-border));
+  box-shadow: 0 1px 0 hsl(var(--card-border));
+}
+
+/* === Pulsing "Live" badge for dashboard stats === */
+@keyframes rcLivePing {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.rc-live-ping::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: rcLivePing 2s ease-out infinite;
+}
+
+/* === Horizontal separator with centered label === */
+.separator-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.separator-label::before,
+.separator-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: hsl(var(--border));
+}
+
+/* === Number counter animation for stat cards === */
+@keyframes rcCountUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rc-count-up {
+  animation: rcCountUp 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* === Improved RTL scrollbar === */
+[dir="rtl"] .scrollbar-thin::-webkit-scrollbar {
+  direction: rtl;
+}
+
+/* === HUD Scan Laser (Dawaee OCR pill scanner) === */
+@keyframes scanLaser {
+  0% { top: 8%; opacity: 0.8; }
+  48% { opacity: 1; }
+  50% { top: 88%; opacity: 0.8; }
+  98% { opacity: 1; }
+  100% { top: 8%; opacity: 0.8; }
+}
+.scan-laser {
+  position: absolute;
+  inset-inline: 1rem;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.4) 20%,
+    hsl(var(--primary)) 50%,
+    hsl(var(--primary) / 0.4) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px 2px hsl(var(--primary) / 0.35);
+  animation: scanLaser 2.5s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-laser { animation: none !important; }
+}
+
+/* === Physical Ticket (Dawri queue) punch notch === */
+.ticket-card {
+  position: relative;
+  overflow: hidden;
+}
+.ticket-card::before,
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: hsl(var(--background));
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.ticket-card::before {
+  inset-inline-start: -0.625rem;
+  border-inline-end: 1px solid hsl(var(--border));
+}
+.ticket-card::after {
+  inset-inline-end: -0.625rem;
+  border-inline-start: 1px solid hsl(var(--border));
+}
+
+/* === Priority score mini-bar (RebuildOS table) === */
+.priority-bar-track {
+  width: 3.5rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: hsl(var(--muted));
+}
+.priority-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transform-origin: inline-start;
+  animation: rcBarGrow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[dir="rtl"] .priority-bar-fill { transform-origin: right; }
+
+/* === Glassmorphism stat-card override for premium panels === */
+.stat-card-glass {
+  background: hsl(var(--card) / 0.6);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid hsl(var(--card-border) / 0.7);
+  box-shadow:
+    0 1px 0 hsl(var(--card-border) / 0.5),
+    0 8px 24px -12px hsl(var(--primary) / 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* === Mnemonic word chip grid (Howeity) === */
+.mnemonic-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  font-family: var(--app-font-mono);
+  font-size: 0.75rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.mnemonic-chip:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🏆 WORLD-CLASS PREMIUM ANIMATIONS — Gaza Rebuild OS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Floating animation for logo orbs */
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  33% { transform: translateY(-12px) scale(1.02); }
+  66% { transform: translateY(6px) scale(0.98); }
+}
+.animate-float {
+  animation: floatOrb 7s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: floatOrb 11s ease-in-out infinite reverse;
+}
+.animate-float-fast {
+  animation: floatOrb 5s ease-in-out infinite;
+}
+
+/* Trust score glow pulse (SVG ring) */
+@keyframes trustGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.4)); }
+  50% { filter: drop-shadow(0 0 18px hsl(var(--primary) / 0.8)); }
+}
+.animate-trust-glow {
+  animation: trustGlow 3s ease-in-out infinite;
+}
+
+/* Gradient border shimmer (for Premium Plan cards) */
+@keyframes borderShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.gradient-border-animated {
+  position: relative;
+  border-radius: inherit;
+}
+.gradient-border-animated::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    hsl(var(--primary)),
+    hsl(var(--gold)),
+    hsl(var(--primary)),
+    hsl(174 60% 60%)
+  );
+  background-size: 300% 300%;
+  animation: borderShimmer 4s ease-in-out infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* KPI card count-up entrance */
+@keyframes kpiEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.kpi-entrance {
+  animation: kpiEntrance 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Org hero header glow rings */
+@keyframes heroRingPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.15), 0 0 0 0 hsl(var(--primary) / 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0), 0 0 0 20px hsl(var(--primary) / 0);
+  }
+}
+.hero-logo-ring {
+  animation: heroRingPulse 4s ease-in-out infinite;
+}
+
+/* Mission strip NasToNas orange glow */
+@keyframes orgMissionGlow {
+  0%, 100% { box-shadow: 0 4px 24px -8px hsl(24 80% 50% / 0.2); }
+  50% { box-shadow: 0 8px 40px -8px hsl(24 80% 50% / 0.45); }
+}
+.mission-strip-glow {
+  animation: orgMissionGlow 5s ease-in-out infinite;
+}
+
+/* OS card premium hover glow */
+.os-card-hover {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 250ms ease;
+}
+.os-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 0 hsl(var(--card-border)),
+    0 20px 40px -20px hsl(var(--primary) / 0.25),
+    0 0 0 1px hsl(var(--primary) / 0.12);
+}
+
+/* Premium team avatar ring */
+.team-avatar-ring {
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 3px hsl(var(--primary) / 0.3);
+}
+
+/* System status online indicator */
+@keyframes systemPing {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.system-ping-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: systemPing 2s ease-out infinite;
+}
+
+/* Trust radial gauge background track */
+.trust-gauge-track {
+  stroke: hsl(var(--muted));
+}
+.trust-gauge-fill {
+  transition: stroke-dashoffset 50ms linear;
+}
+
+/* NasToNas compliance badge shimmer */
+@keyframes complianceBadgePulse {
+  0%, 100% { background-color: hsl(38 65% 62% / 0.1); }
+  50% { background-color: hsl(38 65% 62% / 0.22); }
+}
+.compliance-badge {
+  animation: complianceBadgePulse 3s ease-in-out infinite;
+}
+
+/* Premium activity timeline connector */
+.activity-timeline-connector {
+  position: relative;
+}
+.activity-timeline-connector::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  width: 1px;
+  height: 1.25rem;
+  background: linear-gradient(to bottom, hsl(var(--border)), transparent);
+  transform: translateX(-50%);
+}
+
+/* Glassmorphism OrgAdmin hero card */
+.org-hero-glass {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--card) / 0.85),
+    hsl(var(--background) / 0.65)
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow:
+    0 1px 0 hsl(var(--card-border) / 0.4),
+    0 32px 64px -24px hsl(var(--primary) / 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.dark .org-hero-glass {
+  box-shadow:
+    0 1px 0 hsl(var(--card-border) / 0.4),
+    0 32px 64px -24px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Animated counter number */
+.counter-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Reduced motion: disable all new premium animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-fast,
+  .animate-trust-glow,
+  .gradient-border-animated::before,
+  .kpi-entrance,
+  .hero-logo-ring,
+  .mission-strip-glow,
+  .system-ping-outer,
+  .compliance-badge {
+    animation: none !important;
+  }
+  .os-card-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Soundwave animation for live calls */
+@keyframes soundwave {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+
+/* 3D Card Flip Animations for W3C ID Card */
+.card-container {
+  perspective: 1200px;
+}
+.card-3d {
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+.card-3d.flipped {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Biometric mesh/scanner animations */
+@keyframes scanLaser {
+  0% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(100%); opacity: 0.8; }
+  100% { transform: translateY(0); opacity: 0.8; }
+}
+
+@keyframes gridMeshScale {
+  0%, 100% { transform: scale(1); opacity: 0.15; }
+  50% { transform: scale(1.03); opacity: 0.3; }
+}
+
+.scanner-laser-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  box-shadow: 0 0 12px hsl(var(--primary));
+  animation: scanLaser 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.scanner-grid-overlay {
+  background-image: 
+    radial-gradient(circle, hsl(var(--primary) / 0.1) 1px, transparent 1px),
+    linear-gradient(to right, hsl(var(--primary) / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--primary) / 0.05) 1px, transparent 1px);
+  background-size: 8px 8px, 16px 16px, 16px 16px;
+  animation: gridMeshScale 5s ease-in-out infinite;
+}
+
+/* Biometric Radar scan dots and connection styles */
+@keyframes radarDotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.5); opacity: 1; filter: drop-shadow(0 0 4px hsl(var(--primary))); }
+}
+
+.biometric-radar-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: hsl(var(--primary));
+  border-radius: 50%;
+  animation: radarDotPulse 2s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.biometric-radar-connection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.biometric-radar-line {
+  stroke: hsl(var(--primary) / 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* Offline state override rules */
+.simulate-offline-pulse {
+  animation: offlinePulse 2.5s infinite;
+}
+
+@keyframes offlinePulse {
+  0%, 100% { border-color: hsl(var(--destructive) / 0.25); box-shadow: 0 0 8px transparent; }
+  50% { border-color: hsl(var(--destructive) / 0.6); box-shadow: 0 0 12px hsl(var(--destructive) / 0.15); }
+}

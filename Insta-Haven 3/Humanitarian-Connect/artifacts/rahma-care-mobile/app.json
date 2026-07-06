@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "RahmaCare",
+    "slug": "rahma-care-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "rahma-care-mobile",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F4C4A"
+    },
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {},
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "//": "TLS/SPKI PINNING SCAFFOLD — see SECURITY.md. Pinning activates ONLY in a standalone/custom (eas) build, NOT in Expo Go. The networkSecurityConfig XML below must be added at build time with REAL SPKI pins; do NOT ship the <REPLACE_WITH_REAL_SPKI_PIN_*> placeholders. usesCleartextTraffic stays false so the app never falls back to plain HTTP.",
+            "usesCleartextTraffic": false
+          },
+          "ios": {
+            "//": "TLS/SPKI PINNING SCAFFOLD — see SECURITY.md. iOS ATS already forces TLS 1.2+. App-Transport-Security alone does NOT pin; real SPKI pinning needs a native pinning plugin/URLSession delegate wired up at build time (see SECURITY.md). Placeholders below are intentionally inert."
+          }
+        }
+      ]
+    ],
+    "//tlsPinning": {
+      "STATUS": "CONFIG + DOCS ONLY — real SPKI pins and the native build are an ops task. See SECURITY.md. The blocks below are a documented SCAFFOLD with clearly-marked placeholders; they are NOT read by Expo at build time and contain NO live pins.",
+      "hostsToPin": ["<REPLACE_WITH_PRODUCTION_API_HOST>"],
+      "android": {
+        "networkSecurityConfigSummary": "Add res/xml/network_security_config.xml (see SECURITY.md) and reference it from AndroidManifest android:networkSecurityConfig. Pin the production API host with a <pin-set> containing a PRIMARY and a BACKUP pin.",
+        "pinSet": {
+          "domain": "<REPLACE_WITH_PRODUCTION_API_HOST>",
+          "pins": [
+            "sha256/<REPLACE_WITH_REAL_SPKI_PIN_PRIMARY>",
+            "sha256/<REPLACE_WITH_REAL_SPKI_PIN_BACKUP>"
+          ]
+        }
+      },
+      "ios": {
+        "note": "ATS forbids cleartext + requires TLS 1.2+; it does NOT do public-key pinning. Implement pinning via a native pinning plugin / URLSession server-trust delegate at build time.",
+        "pins": [
+          "sha256/<REPLACE_WITH_REAL_SPKI_PIN_PRIMARY>",
+          "sha256/<REPLACE_WITH_REAL_SPKI_PIN_BACKUP>"
+        ]
+      }
+    },
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

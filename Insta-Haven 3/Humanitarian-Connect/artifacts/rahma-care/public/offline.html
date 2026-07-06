@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#115f5d" />
+    <title>غَيْرُ مُتَّصِل — RahmaCare</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --brand: #115f5d;
+        --brand-light: #1a8a87;
+        --gold: #E8C77A;
+        --bg: #f7f4ec;
+        --text: #1a1a1a;
+        --muted: #5a6a69;
+        --radius: 12px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1b1b;
+          --text: #e8e4db;
+          --muted: #8aadaa;
+        }
+      }
+
+      html, body {
+        height: 100%;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+
+      .icon-wrap {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        background: var(--brand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 4px 24px rgba(17,95,93,0.28);
+      }
+
+      .icon-wrap svg { width: 56px; height: 56px; }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(17,95,93,0.1);
+        color: var(--brand-light);
+        border: 1px solid rgba(17,95,93,0.2);
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .badge {
+          background: rgba(17,95,93,0.25);
+          color: #5ec8c5;
+          border-color: rgba(17,95,93,0.4);
+        }
+      }
+
+      h1 {
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+      }
+
+      .ar { font-family: 'Noto Naskh Arabic', 'Arabic Typesetting', serif; }
+
+      .subtitle {
+        font-size: 1rem;
+        color: var(--muted);
+        max-width: 360px;
+        line-height: 1.6;
+        margin-bottom: 0.4rem;
+      }
+
+      .subtitle-en {
+        font-size: 0.88rem;
+        color: var(--muted);
+        max-width: 360px;
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        direction: ltr;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--brand);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        padding: 0.75rem 1.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        text-decoration: none;
+        margin-bottom: 2.5rem;
+      }
+
+      .btn:hover { background: var(--brand-light); }
+      .btn:active { transform: scale(0.97); }
+
+      .divider {
+        width: 48px;
+        height: 2px;
+        background: var(--gold);
+        border-radius: 99px;
+        margin: 0 auto 1.5rem;
+        opacity: 0.7;
+      }
+
+      .tips {
+        max-width: 320px;
+        text-align: start;
+        list-style: none;
+      }
+
+      .tips li {
+        display: flex;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
+      }
+
+      .tips li::before {
+        content: "✓";
+        color: var(--brand-light);
+        font-weight: 700;
+        flex-shrink: 0;
+        margin-top: 0.05rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M39 10 A 22 22 0 1 0 39 46"
+                stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="28" cy="28" r="6.5" fill="#fff"/>
+          <circle cx="44" cy="15" r="3" fill="#E8C77A" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div class="badge">
+        <span>📡</span>
+        <span>غير متّصل — Offline</span>
+      </div>
+
+      <h1 class="ar">أَنْتَ غَيْرُ مُتَّصِل</h1>
+      <p class="subtitle ar">
+        لا يَتَوَفَّرُ اتِّصَالٌ بِالإِنْتَرْنِت حَالِيًّا. سَيُحَاوِلُ التَّطْبِيقُ الاتِّصَالَ تِلْقَائِيًّا عِنْدَ اسْتِعَادَةِ الشَّبَكَةِ.
+      </p>
+      <p class="subtitle-en">
+        No internet connection available. The app will reconnect automatically when the network is restored.
+      </p>
+
+      <button class="btn" onclick="location.reload()">
+        <span>↻</span>
+        <span class="ar">إِعَادَةُ الْمُحَاوَلَة</span>
+      </button>
+
+      <div class="divider"></div>
+
+      <ul class="tips ar">
+        <li>بَيَاناتُ الأَمَاكِن وَالإِغَاثَة مُخَزَّنَةٌ مَحَلِّيًّا لِلاسْتِخْدَامِ دُونَ اتِّصَال.</li>
+        <li>يُمْكِنُ تَصَفُّحُ السِّجِلَّاتِ المُحَمَّلَةِ مُسْبَقًا بِدُونِ شَبَكَة.</li>
+        <li>سَيُزَامِنُ التَّطْبِيقُ أَيَّ تَحْدِيثَاتٍ فَوْرَ عَوْدَةِ الاتِّصَال.</li>
+      </ul>
+
+      <footer>RahmaCare — رَحْمَة كير &nbsp;·&nbsp; Born in Gaza</footer>
+    </div>
+
+    <script>
+      window.addEventListener('online', function () {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

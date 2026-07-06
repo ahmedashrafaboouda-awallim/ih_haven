@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/rahma-care-pitch/"
+title = "RahmaCare — International Partner Pitch"
+version = "1.0.0"
+id = "artifacts/rahma-care-pitch"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/rahma-care-pitch/" ]
+localPort = 26030
+
+[services.development]
+run = "pnpm --filter @workspace/rahma-care-pitch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rahma-care-pitch", "run", "build" ]
+publicDir = "artifacts/rahma-care-pitch/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26030"
+BASE_PATH = "/rahma-care-pitch/"

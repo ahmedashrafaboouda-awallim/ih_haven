@@ -1,0 +1,68 @@
+modules = ["nodejs-24", "python-3.11", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 8082
+externalPort = 3001
+
+[[ports]]
+localPort = 22294
+externalPort = 4200
+
+[[ports]]
+localPort = 22295
+externalPort = 5173
+
+[[ports]]
+localPort = 26029
+externalPort = 3002
+
+[[ports]]
+localPort = 26030
+externalPort = 3003
+
+[[ports]]
+localPort = 26031
+externalPort = 3000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+VAPID_PUBLIC_KEY = "BIsuFIKFbZYf9rQ4GBUi3MZLthqbh8MO4kQG8WN28v2RYBgO2YNeGQ94heooZDFIJgcfjv8GNLY3SVOVAKvCNe4"
+VAPID_PRIVATE_KEY = "ujHOu9YGfygxqOctO8VYaA1BtU2rEqoOUTXbUORjxus"
+VAPID_SUBJECT = "mailto:contact@rahmacare.org"
+VITE_VAPID_PUBLIC_KEY = "BIsuFIKFbZYf9rQ4GBUi3MZLthqbh8MO4kQG8WN28v2RYBgO2YNeGQ94heooZDFIJgcfjv8GNLY3SVOVAKvCNe4"
+VAULT_IP_SALT = "53233ecee02d0433c4d59c044f8d7e8f4e7382d9681af4d2"
+VAULT_ANSWER_SALT = "266e4de4a00eb01bca563667f78d5c33fd1b82574c5d7844"
+VAULT_NAME_SALT = "1b9b0e2f9c451a43fe876fefc8fec18343e53f7ea3036d21"
+BOOTSTRAP_ADMIN_NAME = "Ahmed Ashraf"
+"ahmed.asharf.abo@gmail.com" = "ahmed.asharf.abo@gmail.com"

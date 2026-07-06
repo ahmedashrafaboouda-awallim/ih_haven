@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--slide-primary);
+  --color-primary-dark: var(--slide-primary-dark);
+  --color-accent: var(--slide-accent);
+  --color-bg: var(--slide-bg);
+  --color-paper: var(--slide-paper);
+  --color-text: var(--slide-text);
+  --color-muted: var(--slide-muted);
+  --color-line: var(--slide-line);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-arabic: var(--font-arabic-family);
+  --font-arabic-heading: var(--font-arabic-heading-family);
+}
+
+:root {
+  --slide-primary: #0E5358;
+  --slide-primary-dark: #083639;
+  --slide-accent: #C8A24A;
+  --slide-bg: #FFFFFF;
+  --slide-paper: #F5F0E8;
+  --slide-text: #0D2124;
+  --slide-muted: #5C6E72;
+  --slide-line: #DDD5C0;
+  --font-display-family: "Playfair Display", Georgia, serif;
+  --font-body-family: "Inter", system-ui, sans-serif;
+  --font-arabic-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --font-arabic-heading-family: "Amiri", "Cairo", serif;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--slide-bg);
+  color: var(--slide-text);
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slide-viewer {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ar {
+  font-family: var(--font-arabic-family);
+  direction: rtl;
+  text-align: right;
+}
+
+.ar-h {
+  font-family: var(--font-arabic-heading-family);
+  direction: rtl;
+  text-align: right;
+}
+
+/* PDF / Print */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: visible; }
+  .slide { width: 1920px !important; height: 1080px !important; page-break-after: always; break-after: page; }
+  .slide-viewer, .no-print { display: none !important; }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Content-Security-Policy (stopgap via <meta>).
+      The SPA ships as a STATIC artifact (.replit-artifact/artifact.toml,
+      serve = "static") — that host has no header mechanism, and the API's
+      helmet CSP never covers this document. This meta CSP mirrors the API
+      policy (artifacts/api-server/src/app.ts) and is widened only for the
+      external origins the app actually loads:
+        - script-src: 'self' + a sha256 hash for the inline theme-flash
+          script below — NO 'unsafe-inline', so injected <script>/javascript:
+          payloads are neutralized while the bearer token in localStorage stays
+          out of an XSS attacker's reach.
+        - style-src 'unsafe-inline': REQUIRED — data-driven org-theme/chart/
+          footer inline <style>/style attributes; plus Google Fonts stylesheet.
+        - font-src: Google Fonts files (fonts.gstatic.com).
+        - img-src https:: OSM map tiles, unpkg Leaflet markers, Unsplash, QR
+          codes (api.qrserver.com) — all <img> over https.
+        - connect-src 'self' https:: same-origin API + SSE (/api/events/stream,
+          /api/ledger/stream).
+        - worker-src/manifest-src: PWA service worker + web manifest.
+      NOTE: frame-ancestors is ignored in a <meta> CSP (header-only). If/when
+      this artifact gains a response-header mechanism, move this policy there
+      and restore frame-ancestors enforcement.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-i9b4VzfuDBjTF9SGxAVxPf1y3EEryKcL3m0SL7ywLrw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    />
+    <meta name="theme-color" content="#115f5d" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1416" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BuildersPalestine" />
+    <meta name="application-name" content="BuildersPalestine" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>BuildersPalestine — The Humanitarian Operating System</title>
+    <meta
+      name="description"
+      content="BuildersPalestine is the Humanitarian Operating System: a sovereign identity, trust, access, intelligence and coordination layer for institutions responding in crisis. Born in Gaza. Built for the world."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BuildersPalestine — The Humanitarian Operating System" />
+    <meta
+      property="og:description"
+      content="A sovereign identity, trust, access, intelligence and coordination layer for fragile contexts. Verified once, recognized through consent, audited end-to-end."
+    />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:image:alt" content="BuildersPalestine — The Humanitarian Operating System. Born in Gaza." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_PS" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BuildersPalestine — The Humanitarian Operating System" />
+    <meta name="twitter:description" content="A sovereign identity, trust, access, intelligence and coordination layer for crisis response. Born in Gaza. Built for the world." />
+    <meta name="twitter:image" content="/opengraph.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#115f5d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      WARNING: editing this inline theme-flash script changes its sha256, which
+      is pinned in the script-src of the Content-Security-Policy <meta> above.
+      If you change ANY byte of this <script>, recompute the sha256 and update
+      the 'sha256-…' hash in that CSP meta — otherwise the browser will refuse
+      to run it (and the page will flash the wrong theme).
+    -->
+    <script>
+      // Avoid theme flash: set class before paint
+      (function () {
+        try {
+          var saved = localStorage.getItem("rahma_theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved || (prefersDark ? "dark" : "light");
+          if (theme === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

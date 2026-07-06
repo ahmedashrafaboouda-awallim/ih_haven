@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "isolatedModules": true,
+    "lib": ["es2022"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": false,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "strictNullChecks": true,
+    // Deferred: enabling this surfaces ~77 TS2769 errors, ALL the same benign
+    // Express pattern — `(req: AuthedRequest, res) => ...` handlers are not
+    // assignable to the `RequestHandler` slot under parameter contravariance
+    // (AuthedRequest = Request & { user }). None are real bugs. Enabling it
+    // cleanly needs either ~77 call-site casts or a global Express.Request
+    // augmentation (which would make req.user optional and break 136 accesses).
+    // Not worth the churn to suppress non-bugs; revisit if the handler typing
+    // is refactored behind a typed wrapper.
+    "strictFunctionTypes": false,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "useUnknownInCatchVariables": true,
+    "alwaysStrict": true,
+    "skipLibCheck": true,
+    "target": "es2022",
+    "types": [],
+    "customConditions": ["workspace"]
+  }
+}

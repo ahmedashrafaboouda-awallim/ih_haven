@@ -1,0 +1,849 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  /* Widened tonal staircase — surfaces now sit a real step above the canvas. */
+  --color-surface-1: hsl(var(--surface-1));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface-3: hsl(var(--surface-3));
+
+  /* Stronger hairline for card edges / dividers (fixes the invisible-border bug). */
+  --color-border-strong: hsl(var(--border-strong));
+
+  /* Foreground staircase — body copy is fg-secondary, never dimmer than this. */
+  --color-fg-secondary: hsl(var(--fg-secondary));
+  --color-fg-faint: hsl(var(--fg-faint));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  /* AA-safe fill behind WHITE text — darker than --primary (which is tuned for
+     red-TEXT-on-dark). White on this reaches >=4.5:1 (WCAG AA). */
+  --color-primary-cta: hsl(var(--primary-cta));
+  --color-primary-soft: hsl(var(--primary-soft));
+  --color-primary-bright: hsl(var(--primary-bright));
+  --color-primary-border: var(--primary-border);
+
+  /* ONE cool secondary accent — LIVE/data chips, in-body links, focus glints.
+     NEVER for CTAs. */
+  --color-accent-2: hsl(var(--accent-2));
+  --color-accent-2-soft: hsl(var(--accent-2-soft));
+
+  /* ── BRAND COOL ACCENT — Dark Cerulean family (#083E7F → bright azure).
+     The brand's supporting tone for section HIGHLIGHTS: index numerals, small
+     data, underlines, hairline tints, the cerulean radial glow. NEVER for primary
+     CTAs (those stay Alizarin Crimson). Kept under the legacy "sand" var names so
+     existing utilities stay wired — now resolves to the authentic brand cerulean. ── */
+  --color-sand: hsl(var(--sand));               /* bright cerulean — highlights / numerals */
+  --color-sand-bright: hsl(var(--sand-bright)); /* brighter azure — display emphasis on dark */
+  --color-sand-soft: hsl(var(--sand-soft));     /* deep cerulean tint — chip / wash fills */
+  --color-sand-deep: hsl(var(--sand-deep));     /* deepest cerulean — borders on cool chips */
+  --color-accent-warm: hsl(var(--sand));        /* alias — same brand cerulean accent */
+  --color-accent-warm-soft: hsl(var(--sand-soft));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --font-display: var(--app-font-display);
+  --font-editorial: var(--app-font-editorial);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+}
+
+/* ============================================================
+   "Quiet Confidence" — Galata × Apple × Human warmth.
+   Bright airy whites, deep ink type, a single confident indigo
+   that lifts the brand. No gradient chaos. No glass. Just light,
+   space, real photography, and disciplined typography.
+   ============================================================ */
+:root {
+  /* ── Dark cinematic theme (matches PageShell #0A0E1A). Image-forward,
+     deep navy-black, warm red brand, subtle light borders. ── */
+  --button-outline: hsl(225 18% 22%);
+  --badge-outline: hsl(225 18% 20%);
+
+  /* Component border tokens (referenced by ui/button + ui/badge). Subtle lit
+     edges that sit on the brand/secondary/destructive fills without muddying
+     them on the dark canvas. */
+  --primary-border: hsl(355 80% 64%);
+  --secondary-border: hsl(225 16% 27%);
+  --destructive-border: hsl(0 72% 60%);
+
+  /* ── CANVAS / SURFACES — DIMENSIONAL staircase. Wider L steps + a touch more
+     chroma so panels read as genuinely raised material, not flat-on-flat murk.
+     (Premium-dark register: Linear/Vercel separate surfaces clearly; murky
+     dark-on-dark reads as weak/cheap.) ── */
+  --background: 224 70% 2.5%;        /* deepest space-navy canvas — cinematic */
+  --surface-1: 224 55% 6%;           /* lifted SECTION bg */
+  --surface-2: 223 45% 9%;           /* default card — clearly above canvas */
+  --surface-3: 222 38% 13%;          /* raised / modal — pops */
+  --foreground: 210 30% 99%;         /* headings — crisp white */
+
+  /* ── BORDERS — edges must actually read on the dark canvas. ── */
+  --border: 225 17% 24%;             /* hairline */
+  --border-strong: 224 20% 34%;      /* card edges / dividers — crisp */
+
+  /* Default card = surface-2. */
+  --card: 223 45% 9%;
+  --card-foreground: 210 30% 99%;
+  --card-border: 224 20% 34%;
+
+  --popover: 222 28% 18%;
+  --popover-foreground: 210 30% 99%;
+  --popover-border: 224 20% 34%;
+
+  /* ── PRIMARY — Alizarin Crimson #E32738, the brand's signature red. ──
+     Two-rung system tuned for the dark canvas:
+       --primary       (~55% L) — brand crimson for red TEXT/accents on dark
+                                  (passes AA as text on surfaces ≈4.5:1).
+       --primary-cta   (~46% L) — darker FILL behind WHITE labels so white-on-red
+                                  reaches ≈4.8:1 (WCAG AA).
+       --primary-pressed        — Carmine #9B0013, the brand's deep pressed red. */
+  --primary: 354 92% 58%;            /* Alizarin Crimson — more saturated, more authority */
+  --primary-cta: 354 88% 49%;        /* AA fill behind white CTA labels */
+  --primary-pressed: 353 100% 30%;   /* Carmine #9B0013 — pressed / active red */
+  --primary-foreground: 0 0% 100%;
+  --primary-soft: 354 60% 15%;       /* icon tiles / soft red wash */
+  --primary-bright: 356 100% 65%;    /* brighter brand crimson — gradient END (still red, no coral) */
+
+  --secondary: 224 22% 14%;
+  --secondary-foreground: 210 24% 98%;
+
+  /* ── FOREGROUND STAIRCASE — brighter, more confident/legible on dark. ── */
+  --fg-secondary: 214 20% 85%;       /* BODY copy (use this, NOT foreground/65) */
+  --fg-faint: 220 12% 50%;           /* disabled */
+
+  /* Soft dark surface + readable muted text. */
+  --muted: 224 24% 13%;
+  --muted-foreground: 217 17% 67%;   /* captions / meta — now clears AA */
+
+  --accent: 224 24% 14%;
+  --accent-foreground: 210 24% 98%;
+
+  /* ── SECONDARY ACCENT — brand Dark Cerulean (data/links/glints, never CTAs). ──
+     Shifted off the old cyan (199°, an AI-slop tell) onto the brand's true azure
+     hue family so it reads as the identity's cerulean, not generic neon-on-dark. */
+  --accent-2: 211 95% 63%;           /* bright brand azure/cerulean */
+  --accent-2-soft: 213 75% 15%;      /* Dark Cerulean #083E7F family — soft cool fill */
+
+  /* ── BRAND COOL ACCENT — Dark Cerulean family (#083E7F). ──
+     The identity's supporting tone that pairs with crimson on navy (see the
+     brand stationery: red + navy + cerulean). Used for index numerals, small
+     data, underlines, quiet tints and the cerulean radial glow — NOT for CTAs
+     (those stay Alizarin Crimson). Kept under the legacy "sand" var names so the
+     wired utilities (.chip-sand / .eyebrow-sand / .hairline-sand) stay intact;
+     they now resolve to the authentic brand cerulean. Tuned to read luminous on
+     the matte #0A0E1A canvas while the -soft/-deep rungs give fills & borders. */
+  --sand: 211 95% 65%;               /* bright cerulean — numerals / highlights */
+  --sand-bright: 205 100% 72%;       /* brighter azure — large display emphasis */
+  --sand-soft: 213 80% 12%;          /* deep cerulean tint — chip / wash fills */
+  --sand-deep: 213 55% 26%;          /* cerulean border on cool chips */
+
+  --destructive: 0 72% 52%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 224 22% 14%;
+  --ring: 355 80% 58%;
+
+  /* Typography — IBM Plex Sans Arabic stays primary for Arabic.
+     Inter is the Latin display partner (matches Galata, modern, neutral).
+     Mono reserved for tiny labels and tabular figures. */
+  --app-font-sans: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-serif: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --app-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Display face — Inter for precise, sophisticated Latin headlines (Linear/Stripe
+     register); Arabic glyphs fall back per-glyph to IBM Plex Sans Arabic. */
+  --app-font-display: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Editorial serif (YC register) — Latin display headlines + italic emphasis.
+     Arabic glyphs fall back per-glyph to IBM Plex Sans Arabic (no serif forced
+     on Arabic). Use via .font-editorial on light editorial sections. */
+  --app-font-editorial: 'Fraunces', 'IBM Plex Sans Arabic', Georgia, serif;
+
+  /* ── ONE card radius everywhere (kills the xl/2xl/3xl drift). ── */
+  --radius: 1.5rem;                  /* 24px — use rounded-[24px] / rounded-lg */
+
+  /* ============================================================
+     TYPE SCALE — defined once, referenced everywhere. Each token is a
+     clamp + line-height + tracking + weight contract. Section agents:
+     apply via the .t-* helper classes below or read these vars directly.
+     ============================================================ */
+  --t-display-size: clamp(3.2rem, 9.5vw, 9.5rem);
+  --t-display-lh: 0.93;
+  --t-display-ls: -0.048em;
+  --t-display-weight: 900;
+
+  --t-h1-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  --t-h1-lh: 1.04;
+  --t-h1-ls: -0.034em;
+  --t-h1-weight: 900;
+
+  --t-h2-size: clamp(2rem, 4vw, 3.2rem);
+  --t-h2-lh: 1.08;
+  --t-h2-ls: -0.026em;
+  --t-h2-weight: 800;
+
+  --t-h3-size: 1.25rem;
+  --t-h3-lh: 1.3;
+  --t-h3-ls: -0.01em;
+  --t-h3-weight: 700;
+
+  --t-body-size: 1.0625rem;          /* 17px — Apple-grade reading size */
+  --t-body-lh: 1.72;
+  --t-body-ls: 0;
+
+  --t-body-lg-size: 1.25rem;         /* 20px — calm, generous lead body */
+  --t-body-lg-lh: 1.68;
+
+  --t-caption-size: 0.8125rem;       /* 13px */
+  --t-caption-lh: 1.5;
+  --t-caption-ls: 0.01em;
+
+  --t-eyebrow-size: 0.6875rem;       /* 11px */
+  --t-eyebrow-ls: 0.2em;
+  --t-eyebrow-weight: 600;
+
+  /* ============================================================
+     SPACING / LAYOUT — one rhythm. Section agents reference these so
+     the page breathes instead of metronome-pacing.
+     ============================================================ */
+  /* Tightened from clamp(4.5rem,8vw,8rem): up to 128px/side across 13 stacked
+     sections produced ~3000px of pure air. This denser rhythm reads as
+     confident (Linear/Stripe), not padded-out. */
+  --section-py: clamp(5.5rem, 9vw, 11rem);          /* monumental air — grandeur rhythm */
+  --section-py-compact: clamp(3rem, 4.5vw, 4.5rem);  /* utility bands */
+  --container-max: 1280px;                          /* tightened from 1500 */
+  --container-px: clamp(1.5rem, 5vw, 3rem);
+  --header-gap: clamp(2rem, 4vw, 3.5rem);           /* header → grid */
+
+  /* Card / chip geometry. */
+  --card-radius: 1.5rem;             /* 24px */
+  --card-pad: 1.75rem;               /* mobile */
+  --card-pad-lg: 2rem;               /* desktop */
+  --chip-pad: 0.5rem;
+  --tile-size: 44px;
+  --tile-radius: 14px;
+
+  /* Grid gaps. */
+  --gap-cards: 1.25rem;              /* 20px */
+  --gap-dense: 1rem;
+  --gap-feature: 2rem;
+}
+
+.dark {
+  --background: 226 41% 6%;
+  --foreground: 210 24% 98%;
+}
+
+/* ============================================================
+   LIGHT SECTION SCOPE — premium light "chapters" between the dark
+   cinematic moments (Apple-style dark↔light rhythm). Token overrides ONLY,
+   so every token-based component inside flips automatically: deep-navy ink +
+   brand crimson + cerulean on a warm white. Add class="theme-light" to a
+   section root (its bg-surface/bg-background utilities then resolve light).
+   ============================================================ */
+.theme-light {
+  --background: 216 38% 98%;
+  --foreground: 219 47% 13%;          /* Dark Gunmetal ink */
+  --fg-secondary: 218 24% 30%;        /* body on light */
+  --fg-faint: 218 15% 55%;
+  --surface-1: 214 34% 96%;           /* lifted light section bg */
+  --surface-2: 0 0% 100%;             /* white card */
+  --surface-3: 214 32% 93%;
+  --border: 215 24% 88%;
+  --border-strong: 215 25% 80%;
+  --card: 0 0% 100%;
+  --card-foreground: 219 47% 13%;
+  --card-border: 215 25% 80%;
+  --muted: 214 32% 95%;
+  --muted-foreground: 218 17% 42%;    /* captions on light — AA */
+  --primary: 354 78% 47%;             /* crimson, deepened for AA on white */
+  --primary-soft: 354 84% 95%;        /* light crimson wash */
+  --primary-bright: 354 80% 52%;
+  --secondary: 214 30% 94%;
+  --accent: 214 30% 94%;
+  /* cerulean (legacy "sand" alias) deepened for contrast on white */
+  --sand: 213 84% 40%;
+  --sand-bright: 214 88% 34%;
+  --sand-soft: 211 92% 94%;
+  --sand-deep: 213 55% 78%;
+  --accent-2: 211 84% 42%;
+  --accent-2-soft: 211 92% 93%;
+  --input: 214 28% 92%;
+  background-color: hsl(var(--background));
+  color: hsl(var(--fg-secondary));
+}
+/* On light, the cerulean/crimson aura should be a faint tint, not a dark glow. */
+.theme-light .brand-aura { opacity: 0.4; }
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background: hsl(var(--background));
+  }
+  body {
+    @apply font-sans antialiased;
+    background: hsl(var(--background));
+    color: hsl(var(--fg-secondary));   /* body copy reads at the secondary step */
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-ls);
+    font-feature-settings: "kern", "calt", "ss01", "liga";
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--app-font-sans);
+    font-weight: 700;
+    line-height: var(--t-h3-lh);
+    letter-spacing: var(--t-h3-ls);
+    font-feature-settings: "kern", "ss01";
+    color: hsl(var(--foreground));     /* headings always full foreground */
+  }
+  /* Big headlines wear the bold cinematic display face. */
+  h1, h2 {
+    font-family: var(--app-font-display);
+    font-weight: var(--t-h1-weight);
+  }
+  h1 { line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); }
+  h2 { line-height: var(--t-h2-lh); letter-spacing: var(--t-h2-ls); font-weight: var(--t-h2-weight); }
+  .font-display { font-family: var(--app-font-display); }
+  p { line-height: var(--t-body-lh); letter-spacing: var(--t-body-ls); }
+
+  /* ── ARABIC / RTL — never letter-space Arabic, give it more line-height,
+     and neutralise any inline Latin tracking that bleeds onto Arabic glyphs.
+     This wins over inline style on the headline blocks (the Hero ls bug). ── */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6,
+  [dir="rtl"] .t-display,
+  [dir="rtl"] .t-h1,
+  [dir="rtl"] .t-h2,
+  [dir="rtl"] .t-h3 {
+    letter-spacing: 0 !important;
+    line-height: calc(var(--t-h2-lh) + 0.05);
+  }
+  [dir="rtl"] p,
+  [dir="rtl"] .t-body,
+  [dir="rtl"] .t-body-lg { letter-spacing: 0 !important; }
+  /* Non-heading display/numeric spans (timeline years, backer/way names) carry
+     inline Latin negative tracking — zero it so Arabic glyphs/numerals aren't tracked. */
+  [dir="rtl"] .font-display,
+  [dir="rtl"] .tnum { letter-spacing: 0 !important; }
+
+  html { scroll-behavior: smooth; }
+
+  /* Skip-to-content link — visible only on focus */
+  .skip-to-content {
+    position: fixed;
+    top: -100px;
+    right: 1rem;
+    z-index: 9999;
+    padding: 0.75rem 1.25rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 9999px;
+    box-shadow: 0 8px 24px -4px hsl(var(--primary) / 0.45);
+    transition: top 0.2s ease-out;
+    text-decoration: none;
+  }
+  .skip-to-content:focus,
+  .skip-to-content:focus-visible {
+    top: 1rem;
+    outline: 2px solid hsl(var(--ring, var(--primary)));
+    outline-offset: 2px;
+  }
+
+  /* Universal accessible focus ring on interactive elements */
+  :where(a, button, [role="button"], input, textarea, select, summary):focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  [dir="rtl"] .italic,
+  [dir="rtl"] em,
+  [dir="rtl"] i { font-style: normal; }
+  .italic-latin { font-style: italic; }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.92);
+    color: hsl(0 0% 100%);
+  }
+}
+
+/* ============================================================
+   Surfaces & accents — deliberately few, deliberately calm.
+   ============================================================ */
+
+/* Brand red gradient — used SPARINGLY on a single accent word per page.
+   Now travels red → warm coral (real gradient distance, not flat 354→348). */
+@utility text-accent-gradient {
+  background: linear-gradient(
+    100deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--primary-bright)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   TYPE HELPERS — apply the shared scale by class. Section agents:
+   use these instead of hand-rolling clamp(). Headings always wear
+   --foreground; body uses --fg-secondary.
+   ============================================================ */
+@utility t-display {
+  font-family: var(--app-font-display);
+  font-size: var(--t-display-size);
+  line-height: var(--t-display-lh);
+  letter-spacing: var(--t-display-ls);
+  font-weight: var(--t-display-weight);
+  color: hsl(var(--foreground));
+}
+@utility t-h1 {
+  font-family: var(--app-font-display);
+  font-size: var(--t-h1-size);
+  line-height: var(--t-h1-lh);
+  letter-spacing: var(--t-h1-ls);
+  font-weight: var(--t-h1-weight);
+  color: hsl(var(--foreground));
+}
+@utility t-h2 {
+  font-family: var(--app-font-display);
+  font-size: var(--t-h2-size);
+  line-height: var(--t-h2-lh);
+  letter-spacing: var(--t-h2-ls);
+  font-weight: var(--t-h2-weight);
+  color: hsl(var(--foreground));
+}
+@utility t-h3 {
+  font-size: var(--t-h3-size);
+  line-height: var(--t-h3-lh);
+  letter-spacing: var(--t-h3-ls);
+  font-weight: var(--t-h3-weight);
+  color: hsl(var(--foreground));
+}
+@utility t-body {
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-lh);
+  letter-spacing: var(--t-body-ls);
+  color: hsl(var(--fg-secondary));
+}
+@utility t-body-lg {
+  font-size: var(--t-body-lg-size);
+  line-height: var(--t-body-lg-lh);
+  letter-spacing: var(--t-body-ls);
+  color: hsl(var(--fg-secondary));
+}
+@utility t-caption {
+  font-size: var(--t-caption-size);
+  line-height: var(--t-caption-lh);
+  letter-spacing: var(--t-caption-ls);
+  color: hsl(var(--muted-foreground));
+}
+
+/* Tabular figures for all stats / live numbers. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "kern";
+}
+
+/* ── DEFINITIVE CARD — one spec everywhere (kills radius + 500ms hover drift). ──
+   surface-2 fill, border-strong edge + lit top inset, layered depth shadow.
+   HOVER: border→primary/35, lift -3px, warm shadow cast, 220ms expo-out. */
+@utility card-base {
+  background-color: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--border-strong));
+  border-radius: var(--card-radius);
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.05) inset,
+    0 1px 2px hsl(226 60% 2% / 0.4),
+    0 12px 32px -12px hsl(226 60% 2% / 0.6);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+/* Opt-in interactive lift — compose with .card-base. Plain class (not @utility)
+   because Tailwind requires utilities to declare at least one property. */
+.card-hover { cursor: pointer; }
+.card-hover:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.06) inset,
+    0 2px 6px hsl(226 60% 2% / 0.45),
+    0 20px 48px -16px hsl(354 82% 30% / 0.32);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover { transform: none; }
+}
+
+/* ── PRIMARY CTA FILL — AA-compliant. Use on filled red buttons that carry
+   WHITE labels instead of bare `bg-primary text-primary-foreground` (which fails
+   AA at 3.95:1). White on this darker red reaches ≈4.76:1. Hover lifts toward the
+   brighter brand red so the button still feels luminous on press. ── */
+@utility cta-fill {
+  background-color: hsl(var(--primary-cta));
+  color: hsl(var(--primary-foreground));
+}
+.cta-fill:hover { background-color: hsl(355 80% 50%); } /* brand crimson, still ≥4.5:1 with white */
+.cta-fill:active { background-color: hsl(var(--primary-pressed)); } /* Carmine on press */
+
+/* ── ICON TILE — 44px square, 14px radius, primary-soft fill, primary icon. ── */
+@utility icon-tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--tile-radius);
+  background: hsl(var(--primary-soft));
+  color: hsl(var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── LAYOUT helpers — drive section rhythm from one place. ── */
+@utility section-y { padding-block: var(--section-py); }
+@utility section-y-compact { padding-block: var(--section-py-compact); }
+@utility container-ih {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+/* Soft icon tile — Galata's signature feature card */
+@utility tile-soft {
+  background: hsl(var(--primary-soft));
+  color: hsl(var(--primary));
+}
+
+/* Unified eyebrow / section kicker — one treatment everywhere (kills the
+   per-section size/tracking drift). Color defaults to brand; override if needed. */
+@utility eyebrow {
+  font-size: var(--t-eyebrow-size);   /* 11px */
+  line-height: 1;
+  letter-spacing: var(--t-eyebrow-ls);/* 0.2em — single treatment, no drift */
+  text-transform: uppercase;
+  font-weight: var(--t-eyebrow-weight);
+  font-feature-settings: "kern", "calt", "ss01";
+  color: hsl(var(--primary));
+}
+/* Arabic must never be tracked — neutralise kicker/caption tracking in RTL
+   (eyebrow + its cerulean variant + caption + cool chip all carry tracking). */
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .eyebrow-sand,
+[dir="rtl"] .t-caption,
+[dir="rtl"] .chip-sand { letter-spacing: 0 !important; }
+
+/* ── COOL ACCENT chip — LIVE / data only, never a CTA. ── */
+@utility chip-accent-2 {
+  background: hsl(var(--accent-2-soft));
+  color: hsl(var(--accent-2));
+  border: 1px solid hsl(var(--accent-2) / 0.28);
+}
+
+/* ── BRAND CERULEAN chip — cool azure highlight (supporting accent), never a CTA. ──
+   Use for small data badges, "free" markers, category tags. */
+@utility chip-sand {
+  background: hsl(var(--sand-soft));
+  color: hsl(var(--sand-bright));
+  border: 1px solid hsl(var(--sand) / 0.30);
+}
+
+/* Cerulean eyebrow variant — same eyebrow geometry, brand cool tone.
+   Compose: class="eyebrow eyebrow-sand". */
+.eyebrow-sand { color: hsl(var(--sand)); }
+
+/* Cerulean hairline — an azure-tinted divider for sections that want the cool
+   accent to carry the rhythm instead of the neutral border-strong. */
+@utility hairline-sand {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--sand) / 0.35) 50%,
+    transparent 100%
+  );
+  height: 1px;
+  width: 100%;
+}
+
+/* ── SIGNATURE BRAND AURA — the cerulean radial glow on navy from the identity
+   (deep azure bloom behind a focal lockup). Place on an absolute/fixed full-bleed
+   div behind hero / closing statement sections. Crimson kept to a faint top kiss
+   so the brand's two accents read together, exactly as on the brand collateral. */
+@utility brand-aura {
+  background:
+    radial-gradient(58% 50% at 50% 42%, hsl(var(--accent-2) / 0.07) 0%, transparent 72%),
+    radial-gradient(40% 40% at 50% 0%, hsl(var(--primary) / 0.05) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+/* Hairline divider with center fade — uses border-strong so it actually reads. */
+@utility hairline {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--border-strong)) 50%,
+    transparent 100%
+  );
+  height: 1px;
+  width: 100%;
+}
+
+/* Infinite logo/partner marquee — translate a duplicated track by -50% so the
+   loop is seamless. Pair with a duplicated child list + edge mask. GPU transform. */
+@keyframes ih-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.10) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Elevation, tuned for the DARK canvas ──
+   On #0A0E1A a faint black shadow is invisible, so depth comes from a
+   deep cast shadow PLUS a 1px top inset highlight that reads as a lit edge. */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.05) inset,
+    0 1px 2px hsl(226 60% 2% / 0.4),
+    0 12px 32px -12px hsl(226 60% 2% / 0.6);
+}
+
+@utility shadow-soft-hover {
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.06) inset,
+    0 2px 6px hsl(226 60% 2% / 0.45),
+    0 20px 48px -16px hsl(354 82% 30% / 0.32);
+}
+
+/* ============================================================
+   Reusable ambient / elevation utilities (DARK system).
+   Documented helpers other areas may apply directly:
+
+   .ambient-aura        — soft radial brand glow background layer
+                          (place on an absolute/fixed full-bleed div behind content)
+   .ambient-grid        — faint dotted grid texture overlay for empty/hero areas
+   .surface-1 / -2 / -3 — graduated lifted dark surfaces with edge-light + depth,
+                          use instead of bare bg-card when you want a panel to read
+                          as raised off the page (surface-3 = most elevated, modals)
+   .ring-edge           — 1px lit hairline ring for glass/dark panels
+   .focus-ring          — consistent brand focus ring on custom interactive elements
+   ============================================================ */
+
+/* Soft brand glow — a single warm radial that lifts dark sections. */
+@utility ambient-aura {
+  background:
+    radial-gradient(60% 60% at 50% 0%, hsl(var(--primary) / 0.09) 0%, transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, hsl(var(--accent-2) / 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Faint dotted grid for hero / empty canvases. */
+@utility ambient-grid {
+  background-image: radial-gradient(hsl(0 0% 100% / 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+  pointer-events: none;
+  mask-image: radial-gradient(70% 70% at 50% 40%, black 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, black 0%, transparent 100%);
+}
+
+/* Lit hairline ring for panels sitting on the dark canvas. */
+@utility ring-edge {
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.07) inset;
+}
+
+/* Graduated raised surfaces. Each lifts the fill a touch and adds depth so
+   panels never sit flush with the #0A0E1A page (the flat-on-flat dark bug). */
+@utility surface-1 {
+  background-color: hsl(var(--surface-1));
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.04) inset,
+    0 8px 24px -10px hsl(226 60% 2% / 0.5);
+}
+@utility surface-2 {
+  background-color: hsl(var(--surface-2));
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.05) inset,
+    0 12px 36px -12px hsl(226 60% 2% / 0.6);
+}
+@utility surface-3 {
+  background-color: hsl(var(--surface-3));
+  box-shadow:
+    0 1px 0 0 hsl(0 0% 100% / 0.06) inset,
+    0 24px 60px -16px hsl(226 60% 1% / 0.7);
+}
+
+/* Consistent brand focus ring for custom interactive elements that aren't
+   native <button>/<a> (those already get the global :focus-visible ring). */
+@utility focus-ring {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Interaction "elevate" utilities (Replit convention).
+   ui/button + ui/badge + the shell brand link reference these classes;
+   they are defined here so every clickable gets consistent hover / active
+   feedback on the dark canvas WITHOUT the Replit build plugin.
+
+   .hover-elevate     — subtle lighten overlay on hover (interactive lift)
+   .active-elevate-2  — stronger lighten + slight press on :active
+   .active-elevate    — lighter active step (for elements that don't hover)
+
+   Implemented with an ::after overlay so the host element's own
+   background / border / text are untouched, and there is NO layout shift.
+   The overlay tints toward white on the dark theme, which reads as a lit
+   surface regardless of the element's base fill. Transitions are short and
+   are neutralised by the global prefers-reduced-motion rule above.
+   ============================================================ */
+@utility hover-elevate {
+  position: relative;
+  isolation: isolate;
+}
+.hover-elevate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: hsl(0 0% 100% / 0);
+  transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.hover-elevate:hover::after { background: hsl(0 0% 100% / 0.08); }
+
+@utility active-elevate-2 {
+  position: relative;
+  isolation: isolate;
+}
+.active-elevate-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: hsl(0 0% 100% / 0);
+  transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.active-elevate-2:active::after { background: hsl(0 0% 100% / 0.14); }
+
+@utility active-elevate {
+  position: relative;
+  isolation: isolate;
+}
+.active-elevate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: hsl(0 0% 100% / 0);
+  transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.active-elevate:active::after { background: hsl(0 0% 100% / 0.08); }
+
+/* ============================================================
+   GRANDEUR AMPLIFIED — premium depth additions (NO GLOW).
+   Owner direction "عظمة بلا توهّج": authority through depth + scale +
+   space + contrast. Deliberately NO glow drop-shadows, NO glowing
+   gradient dividers, NO gradient text — those are the rejected AI-slop.
+   ============================================================ */
+
+/* Premium scrollbar — thin, brand-crimson thumb (flat fill, no glow). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.55) hsl(var(--surface-1));
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: hsl(var(--surface-1)); }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.55);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.8); }
+
+/* Editorial film grain — one fixed, ultra-subtle fractal-noise veil over the whole
+   page for cinematic depth. mix-blend overlay, 0.028 opacity, never clickable. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
